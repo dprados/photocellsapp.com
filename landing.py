@@ -208,7 +208,7 @@ def landing(lang, c, base, prefix, alternates, switcher, lang_js):
     p = prefix
     badges = f"""<div class="badges">
   <a href="{APP_STORE}" aria-label="{c['as_alt']}"><img src="{p}{c['badge_as']}" alt="{c['as_alt']}" width="168" height="56"></a>
-  <a href="{GOOGLE_PLAY}" aria-label="{c['gp_alt']}"><img src="{p}{c['badge_gp']}" alt="{c['gp_alt']}" height="56"></a>
+  <a href="{GOOGLE_PLAY}" aria-label="{c['gp_alt']}"><img src="{p}{c['badge_gp']}" alt="{c['gp_alt']}" width="188" height="56"></a>
 </div>"""
     stats = "".join(f'<div class="stat"><b>{a}</b><span>{b}</span></div>' for a, b in c["stats"])
     gates = "".join(f'<div class="gate"><div class="dev {"android" if os_ == "Android" else ""}"></div><h4>{n}</h4><div class="os">{os_}</div><div class="t">{t}</div></div>' for n, os_, t in c["gates"])
