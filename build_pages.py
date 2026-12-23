@@ -131,3 +131,12 @@ if __name__ == "__main__":
             with open(path, "w", encoding="utf-8") as f:
                 f.write(html)
             print(os.path.relpath(path, HERE))
+    # Search engines: every page in every language, with its translations.
+    alts = {n: "".join(f'<xhtml:link rel="alternate" hreflang="{c}" href="{url_of(c, n)}"/>' for c, _ in LANGS)
+            + f'<xhtml:link rel="alternate" hreflang="x-default" href="{url_of("en", n)}"/>' for n in PAGES}
+    urls = "\n".join(f"  <url><loc>{url_of(c, n)}</loc>{alts[n]}</url>" for n in PAGES for c, _ in LANGS)
+    with open(os.path.join(OUT_ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}\n</urlset>\n')
+    with open(os.path.join(OUT_ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
